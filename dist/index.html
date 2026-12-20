@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>CardioScope · Heart sound atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f3;color:#1b303b;font:16px/1.45 system-ui;--red:#bb4240}main,header{width:min(1130px,93%);margin:auto}nav{background:white;border-bottom:1px solid #dedfdb}header,.row,.controls,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:72px}.brand{font: bold 26px Georgia;letter-spacing:-1px}button,select{cursor:pointer;border:1px solid #dbdfde;background:white;color:inherit;border-radius:12px;min-height:44px;padding:0 15px;font:600 14px system-ui}button:hover,button.active{background:#faeeea;color:var(--red)}.title{margin:26px 0 20px}small,b{font:700 11px system-ui;text-transform:uppercase;letter-spacing:1.5px;color:#687882}small{color:var(--red)}h1{font:normal clamp(30px,4vw,46px) Georgia;letter-spacing:-1.2px;margin:4px 0}h2{font-size:17px;margin:0}section{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}article{background:white;border:1px solid #dee2df;border-radius:20px;padding:22px 25px;box-shadow:0 3px 6px #18343b04}.heart{background:radial-gradient(ellipse at center,#f9f2ec,white 71%);display:flex;flex-direction:column}#diagram{width:100%;height:340px;margin:auto}#phase{background:#fcecea;color:#af3939;font-size:13px;border-radius:30px;padding:6px 13px;font-weight:600}.notes p{margin:4px 0 15px}.notes h2{margin-bottom:16px}.pearl{background:#edf5f4;border-radius:12px;padding:14px;color:#235755}.pearl b{color:#23746d;display:block;margin-bottom:5px}.wave{margin:18px 0}.controls{justify-content:flex-start;flex-wrap:wrap}.play{background:var(--red);color:white;min-width:112px}.controls span{margin-left:auto;color:#61727c;font-size:14px}canvas{display:block;width:100%;height:148px;cursor:crosshair;touch-action:pan-y}footer{font-size:13px;color:#687882;margin:18px 0 30px}a{color:#216b70}dialog{border:0;border-radius:20px;width:min(470px,95%);color:inherit;padding:24px}dialog::backdrop{background:#142a3866}#list button{display:block;width:100%;text-align:left;border:none;margin:3px 0}#list b{display:block;margin:20px 0 8px}.arrow{font-size:22px;width:46px;padding:0}.legend{text-align:center;color:#576975;font-size:12px}.legend i{color:#387cba;font-style:normal;margin-right:17px}.legend em{color:#c9464d;font-style:normal}
+@media(max-width:900px){section{grid-template-columns:1fr 1fr;gap:12px}article{padding:17px}.notes{font-size:14px}#diagram{height:300px}.title{margin:16px 0}.wave{margin:12px 0}}
+@media(max-width:680px){section{display:contents}main{display:flex;flex-direction:column}.notes{order:3}footer{order:4}.brand{font-size:21px}.title .row{gap:4px}.arrow{width:40px}#diagram{height:260px}.controls span{font-size:12px}.wave .row{flex-wrap:wrap}}
+
+
+</style><link rel="stylesheet" href="atlas.css"><nav><header><div class=brand><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#bc4341"/><path d="M5 21H12L16 11L22 30L26 17L29 21H35" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>CardioScope</div><button onclick="library.showModal()">☰　Sound library</button></header></nav>
+<main><div class="row title"><div><small id=counter></small><h1 id=nameTitle></h1></div><div class=row><button class=arrow aria-label="Previous lesson" onclick="choose(index+14)">←</button><button class=arrow aria-label="Next lesson" onclick="choose(index+1)">→</button></div></div>
+<section><article class=heart><div class=row><h2>Cardiac cycle</h2><span id=phase></span></div>
+<svg id=diagram viewBox="0 0 480 365" role=img aria-label="Schematic heart viewed from the front with four chambers and directional flow">
+<defs>
+<linearGradient id=r x2="1" y2=".6"><stop stop-color="#ffb09d"/><stop offset=".55" stop-color="#e66960"/><stop offset="1" stop-color="#a93142"/></linearGradient>
+<linearGradient id=u><stop stop-color="#4072aa"/><stop offset=".43" stop-color="#98c7ea"/><stop offset="1" stop-color="#477bb4"/></linearGradient>
+<radialGradient id=blue><stop stop-color="#579cd3"/><stop offset="1" stop-color="#244d83"/></radialGradient>
+<radialGradient id=red><stop stop-color="#f47769"/><stop offset="1" stop-color="#9a2739"/></radialGradient>
+<marker id=tip markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5" fill="white"/></marker></defs>
+<g stroke-linecap="round" fill="none">
+<path d="M241 72L221 26M264 66L263 19M288 73L305 31" stroke="url(#r)" stroke-width="21"/>
+<path d="M252 196C235 141 193 54 268 58Q327 61 305 162" stroke="url(#r)" stroke-width="45"/>
+<path d="M159 48L160 266" stroke="url(#u)" stroke-width="38"/>
+<path d="M308 148L375 116M310 166L380 151" stroke="url(#r)" stroke-width="22"/>
+<path d="M215 206Q199 113 257 107L358 81M236 120L119 93" stroke="url(#u)" stroke-width="32"/>
+</g>
+<g id=muscle>
+<path d="M224 137C179 85 109 109 117 184C121 273 215 312 304 345C348 360 384 210 348 145Q320 100 267 131L251 174Z" fill="url(#r)" stroke="#b95153" stroke-width="2"/>
+<path d="M213 148C183 102 130 121 130 169Q130 214 169 211L203 202Z" fill="url(#blue)"/>
+<path d="M151 221Q162 261 257 304Q217 260 237 196L205 176L199 202Z" fill="url(#blue)"/>
+<path d="M269 148Q324 108 342 163Q350 201 302 199L271 186Z" fill="url(#red)"/>
+<path d="M258 180Q232 263 304 319Q334 284 327 209L287 190Z" fill="url(#red)"/>
+<path d="M185 187L187 138L217 156L224 201L198 205Z" fill="url(#blue)"/>
+<path d="M249 166L262 151L285 198L263 224Z" fill="url(#red)"/>
+<path id=hole stroke-width="12" stroke-linecap="round" stroke="#91638b"/>
+<g fill="none" stroke="#ffebca" stroke-width="5" stroke-linecap="round"><path id="av"/><path id="sl"/></g>
+<g id=flows stroke="white" fill="none" stroke-width="2.6"></g><g id="halo"></g></g>
+<g font-family="system-ui" font-size="15" font-weight="600" fill="#435464"><path d="M65 156H149M65 252H184M415 156H315M415 252H300" stroke="#82919e" stroke-dasharray="3 3"/><text x="35" y="161">RA</text><text x="35" y="257">RV</text><text x="422" y="161">LA</text><text x="422" y="257">LV</text></g></svg>
+<div class=legend><i>●　Deoxygenated</i><em>●　Oxygenated</em> <span id="gold" style="color:#966012"></span></div></article>
+<article class="event"><div class=row><b id=number></b><div><button aria-label="Previous sound" onclick="step(-1)">‹</button> <button aria-label="Next sound" onclick="step(1)">›</button></div></div>
+<h2 id=eventName></h2><p id=why></p><button id=solo onclick="isolate()">▷　Hear this sound</button>
+<details><summary>Pressure relationship</summary><p id=pressure></p></details></article></section>
+<article class=wave><div class=row><h2>Phonocardiogram</h2><b id=rate></b></div><canvas id=trace aria-label="One cycle of simulated heart sounds"></canvas><div id=labels></div><div class=controls><button class=play id=play>▶　Play</button><button onclick="seek(0)" aria-label="Restart">↺</button><select id=speed aria-label="Playback speed"><option value="1">1× speed</option><option value=".75">0.75×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select><span>Tap a label to explore</span></div><details id=layers><summary>ECG & valve timing</summary><canvas id=tracks aria-label="Schematic ECG and valve opening times"></canvas><div id=key></div></details></article>
+<article class=notes id=notes></article>
+<footer>Teaching mix · S1 and S2 emphasized · Pitch preserved at all speeds · Educational simulation · Schematic flow · References　<a href="https://www.msdmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation" target=_blank>MSD Manual</a>　<a target=_blank href="https://www.aafp.org/afp/2022/0300/p250">American Family Physician</a></footer></main>
+<dialog id=library><div class=row><h2>Sound library</h2><button onclick="library.close()">Close</button></div><div id=list></div></dialog>
+<script src="app.js"></script></html>
